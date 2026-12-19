@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پایش رزروهای جدید زانوس</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f4ef; --card:#fff; --text:#1d2a22; --muted:#68766d; --accent:#2e6b4f; --warn:#b3541e; --border:#e2ddd2; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141a17; --card:#1e2621; --text:#e8ede9; --muted:#9aa79e; --accent:#5cb58c; --warn:#e08a4c; --border:#2e3a33; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Tahoma, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .stat .label { color:var(--muted); font-size:.85rem; }
+  .stat .value { font-size:1.15rem; font-weight:bold; }
+  .badge { display:inline-block; padding:2px 12px; border-radius:999px; font-size:.85rem; font-weight:bold; }
+  .on { background:var(--accent); color:#fff; }
+  .off { background:var(--warn); color:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { padding:8px 6px; border-bottom:1px solid var(--border); text-align:right; }
+  th { color:var(--muted); font-weight:normal; }
+  .event-booked { color:var(--warn); font-weight:bold; }
+  .event-reopened { color:var(--accent); font-weight:bold; }
+  .empty { color:var(--muted); }
+  a { color:var(--accent); }
+  .note { font-size:.9rem; color:var(--muted); }
+  .links a { margin-inline-end:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>پایش رزروهای جدید زانوس</h1>
+  <p class="sub">بررسی خودکار موجودی کلبه‌ها در <a href="https://reserve.zanussev.ir/fa/hotels/zanussev" target="_blank" rel="noopener">reserve.zanussev.ir</a> هر ۳۰ دقیقه</p>
+
+  <div class="grid">
+    <div class="card stat"><div class="label">وضعیت پایش</div><div class="value" id="status">در حال بارگذاری…</div></div>
+    <div class="card stat"><div class="label">آخرین بررسی</div><div class="value" id="last-check">—</div></div>
+    <div class="card stat"><div class="label">بررسی بعدی</div><div class="value" id="next-check">—</div></div>
+    <div class="card stat"><div class="label">پوشش تقویم</div><div class="value" id="coverage">—</div></div>
+  </div>
+
+  <section class="card">
+    <h2>تغییرهای پیدا‌شده</h2>
+    <div id="events"><p class="empty">در حال بارگذاری…</p></div>
+  </section>
+
+  <section class="card">
+    <h2>وضعیت کلبه‌ها در آخرین بررسی</h2>
+    <div id="cabins"><p class="empty">هنوز بررسی‌ای انجام نشده است.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>تاریخچه‌ی بررسی‌ها</h2>
+    <div id="checks"><p class="empty">هنوز بررسی‌ای انجام نشده است.</p></div>
+  </section>
+
+  <section class="card note">
+    <h2>این پایش چطور کار می‌کند؟</h2>
+    <p>سایت عمومی رزرو، فهرست رزروها و نام مهمان را نشان نمی‌دهد؛ فقط تقویم قیمتی هر کلبه دیده می‌شود. این داشبورد هر ۳۰ دقیقه موجودی شب‌های پیش رو را با بررسی قبلی مقایسه می‌کند: شبی که از «قابل رزرو» به «ناموجود» تبدیل شود به‌عنوان <strong>احتمال رزرو جدید</strong> ثبت می‌شود و آزاد شدن شب‌ها هم به‌عنوان کنسلی یا باز شدن دوباره دیده می‌شود. تغییر قیمت به‌تنهایی هشدار نیست. تکمیل شدن یک شب می‌تواند علت دیگری هم داشته باشد؛ مثل رزرو تلفنی، بستن دستی تاریخ یا تعمیرات.</p>
+    <p class="links">
+      <a id="actions-link" href="#" target="_blank" rel="noopener">اجراهای گیت‌هاب اکشنز</a>
+      <a id="config-link" href="#" target="_blank" rel="noopener">تنظیمات شروع/توقف (config.json)</a>
+    </p>
+    <p>شروع و توقف پایش از این صفحه‌ی عمومی انجام نمی‌شود؛ مالک مخزن با تغییر <code>enabled</code> در فایل config.json آن را کنترل می‌کند.</p>
+  </section>
+</main>
+<script>
+const faNum = (n) => Number(n).toLocaleString('fa-IR');
+const faDateTime = (iso) => iso ? new Intl.DateTimeFormat('fa-IR', { timeZone:'Asia/Tehran', dateStyle:'medium', timeStyle:'short' }).format(new Date(iso)) : '—';
+const faJalali = (s) => s ? s.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : '—';
+
+// Derive the GitHub repo links when served from GitHub Pages.
+(function () {
+  const host = location.hostname;
+  const parts = location.pathname.split('/').filter(Boolean);
+  if (host.endsWith('.github.io') && parts.length) {
+    const repo = `https://github.com/${host.split('.')[0]}/${parts[0]}`;
+    document.getElementById('actions-link').href = repo + '/actions';
+    document.getElementById('config-link').href = repo + '/blob/main/config.json';
+  }
+})();
+
+async function load() {
+  const [config, state] = await Promise.all([
+    fetch('config.json', { cache: 'no-store' }).then(r => r.json()),
+    fetch('data/state.json', { cache: 'no-store' }).then(r => r.json()),
+  ]);
+
+  document.getElementById('status').innerHTML = config.enabled
+    ? '<span class="badge on">فعال</span>'
+    : '<span class="badge off">متوقف</span>';
+  document.getElementById('last-check').textContent = faDateTime(state.lastCheckAt);
+  document.getElementById('next-check').textContent = config.enabled ? faDateTime(state.nextCheckAt) : '—';
+  document.getElementById('coverage').textContent = state.coverage
+    ? `${faJalali(state.coverage.from)} تا ${faJalali(state.coverage.to)}`
+    : '—';
+
+  const eventsEl = document.getElementById('events');
+  if (state.events && state.events.length) {
+    eventsEl.innerHTML = '<table><thead><tr><th>رویداد</th><th>کلبه</th><th>شب‌ها</th><th>مبلغ تقریبی</th><th>زمان تشخیص</th></tr></thead><tbody>' +
+      state.events.map(e => `<tr>
+        <td class="${e.type === 'booked' ? 'event-booked' : 'event-reopened'}">${e.type === 'booked' ? 'احتمال رزرو جدید' : 'آزاد شدن'}</td>
+        <td>${e.cabinName}</td>
+        <td>${faJalali(e.from)}${e.to !== e.from ? ' تا ' + faJalali(e.to) : ''} (${faNum(e.nights)} شب)</td>
+        <td>${e.priceTotal ? faNum(e.priceTotal) + ' تومان' : '—'}</td>
+        <td>${faDateTime(e.at)}</td>
+      </tr>`).join('') + '</tbody></table>';
+  } else {
+    eventsEl.innerHTML = '<p class="empty">هنوز تغییری پیدا نشده است.</p>';
+  }
+
+  const cabinsEl = document.getElementById('cabins');
+  if (state.cabins && state.cabins.length) {
+    cabinsEl.innerHTML = '<table><thead><tr><th>کلبه</th><th>شب‌های پوشش</th><th>شب‌های قابل رزرو</th></tr></thead><tbody>' +
+      state.cabins.map(c => `<tr><td>${c.name}</td><td>${faNum(c.nights)}</td><td>${faNum(c.availableNights)}</td></tr>`).join('') +
+      '</tbody></table>' +
+      (state.coverage ? `<p class="note">مجموع پوشش: ${faNum(state.coverage.nights)} شب-کلبه در بازه‌ی ${faJalali(state.coverage.from)} تا ${faJalali(state.coverage.to)}؛ سایت برای همه‌ی شب‌های این بازه موجودی نشان نمی‌دهد.</p>` : '');
+  }
+
+  const checksEl = document.getElementById('checks');
+  if (state.checks && state.checks.length) {
+    checksEl.innerHTML = '<table><thead><tr><th>زمان</th><th>نتیجه</th><th>تغییرها</th></tr></thead><tbody>' +
+      state.checks.slice(0, 20).map(c => `<tr><td>${faDateTime(c.at)}</td><td>${c.result === 'baseline' ? 'ثبت مبنا' : 'بررسی شد'}</td><td>${faNum(c.changes)}</td></tr>`).join('') +
+      '</tbody></table>';
+  }
+}
+load().catch(() => {
+  document.getElementById('status').textContent = 'خطا در بارگذاری داده‌ها';
+});
+</script>
+</body>
+</html>
