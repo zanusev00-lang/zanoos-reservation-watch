@@ -226,4 +226,24 @@ if (dryRun) {
 } else {
   await writeFile(statePath, JSON.stringify(newState, null, 2) + '\n');
   console.log('Wrote data/state.json');
+  // Probable new bookings -> notify.md, which the workflow turns into a
+  // GitHub issue assigned to the repo owner (GitHub then notifies them).
+  const booked = events.filter((e) => e.type === 'booked');
+  if (booked.length) {
+    const lines = booked.map((e) => {
+      const price = e.priceTotal ? `، مبلغ تقریبی ${e.priceTotal.toLocaleString('fa-IR')} تومان` : '';
+      return `- **${e.cabinName}**: ورود ${e.from}، ${e.nights} شب (آخرین شب ${e.to})${price}`;
+    });
+    const body = [
+      'احتمال رزرو جدید در سایت رزرو زانوس تشخیص داده شد:',
+      '',
+      ...lines,
+      '',
+      'این تشخیص از تکمیل‌شدن شب‌های آزاد در سایت عمومی است و ممکن است رزرو آفلاین یا بستن دستی ظرفیت هم باشد؛ نام مهمان در سایت عمومی دیده نمی‌شود.',
+      '',
+      'داشبورد: https://zanusev00-lang.github.io/zanoos-reservation-watch/',
+    ].join('\n');
+    await writeFile(join(root, 'notify.md'), body + '\n');
+    console.log(`Wrote notify.md with ${booked.length} booked event(s).`);
+  }
 }
