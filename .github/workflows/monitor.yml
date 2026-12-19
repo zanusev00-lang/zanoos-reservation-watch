@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -50,6 +51,16 @@ jobs:
             git commit -m "Update reservation watch state"
             git push
           fi
+
+      - name: Notify via GitHub issue
+        if: hashFiles('notify.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "احتمال رزرو جدید زانوس" \
+            --body-file notify.md \
+            --assignee "${{ github.repository_owner }}"
 
       - name: Prepare dashboard
         run: |
