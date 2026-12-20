@@ -2,7 +2,7 @@ name: Zanoos reservation monitor
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       force:
