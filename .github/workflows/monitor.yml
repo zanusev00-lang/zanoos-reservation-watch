@@ -106,6 +106,126 @@ jobs:
             git commit -m "Clean up reservation alert" || true
             git push || true
           fi
+name: Zanoos reservation monitor
+
+on:
+  push:
+    paths:
+      - 'muse-notify.md'
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run one check even if monitoring is disabled in config.json'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: zanoos-reservation-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Use Muse alert if present
+        run: |
+          if [ -f muse-notify.md ]; then
+            cp muse-notify.md notify.md
+            rm muse-notify.md
+          fi
+
+      - name: Check reservation site
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: node scripts/check.mjs
+
+      - name: Commit updated state
+        run: |
+          if git diff --quiet -- data/state.json; then
+            echo "No state changes to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/state.json
+            git commit -m "Update reservation watch state"
+            git push
+          fi
+
+      - name: Notify via GitHub issue
+        if: hashFiles('notify.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "احتمال رزرو جدید زانوس" \
+            --body-file notify.md \
+            --assignee "${{ github.repository_owner }}"
+
+      - name: Notify via Telegram
+        if: hashFiles('notify.md') != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram secrets not set; skipping."
+            exit 0
+          fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text@notify.md" \
+            -o /dev/null -w "telegram_http=%{http_code}\n"
+
+      - name: Clean up alert files
+        run: |
+          if [ -f notify.md ] || git status --porcelain -- muse-notify.md | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            rm -f notify.md muse-notify.md
+            git add -A -- notify.md muse-notify.md
+            git commit -m "Clean up reservation alert" || true
+            git push || true
+          fi
+
+      - name: Prepare dashboard
+        run: |
+          mkdir -p _site/data
+          cp index.html config.json _site/
+          cp data/state.json _site/data/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload dashboard artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
 
       - name: Prepare dashboard
         run: |
@@ -144,30 +264,7 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Check reservation site
-        env:
-          FORCE: ${{ inputs.force && '1' || '' }}
-        run: node scripts/check.mjs
-
-      - name: Commit updated state
-        run: |
-          if git diff --quiet -- data/state.json; then
-            echo "No state changes to commit."
-          else
-HAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+LEGRAM_CHAT_ID" ]; then
             echo "Telegram secrets not set; skipping."
             exit 0
           fi
