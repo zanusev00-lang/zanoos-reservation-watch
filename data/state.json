@@ -1,15 +1,15 @@
 {
   "enabled": true,
   "baselineAt": "2026-12-19T20:02:14.272Z",
-  "lastCheckAt": "2026-12-25T14:40:47.189Z",
-  "nextCheckAt": "2026-12-25T15:10:47.189Z",
+  "lastCheckAt": "2026-12-25T18:59:22.027Z",
+  "nextCheckAt": "2026-12-25T19:29:22.027Z",
   "coverage": {
     "from": "1405/10/04",
     "to": "1406/01/04",
     "horizonDays": 90,
     "cabins": 9,
     "nights": 657,
-    "availableNights": 456
+    "availableNights": 455
   },
   "cabins": [
     {
@@ -38,7 +38,7 @@
       "name": "کلبه دوبلکس مرال",
       "dietCode": 2,
       "nights": 73,
-      "availableNights": 52
+      "availableNights": 51
     },
     {
       "id": "262695",
@@ -919,7 +919,7 @@
       },
       "1405/10/24": {
         "g": "2027-01-14",
-        "a": 1,
+        "a": 0,
         "p": 21200000
       },
       "1405/10/25": {
@@ -3383,6 +3383,11 @@
   },
   "checks": [
     {
+      "at": "2026-12-25T18:59:22.027Z",
+      "result": "ok",
+      "changes": 1
+    },
+    {
       "at": "2026-12-25T14:40:47.189Z",
       "result": "ok",
       "changes": 2
@@ -3569,6 +3574,19 @@
     }
   ],
   "events": [
+    {
+      "id": "2026-12-25T18:59:22.027Z-262694-2027-01-14-booked",
+      "at": "2026-12-25T18:59:22.027Z",
+      "type": "booked",
+      "cabinId": "262694",
+      "cabinName": "کلبه دوبلکس مرال",
+      "from": "1405/10/24",
+      "to": "1405/10/24",
+      "fromGregorian": "2027-01-14",
+      "toGregorian": "2027-01-14",
+      "nights": 1,
+      "priceTotal": 21200000
+    },
     {
       "id": "2026-12-25T14:40:47.189Z-262693-2027-01-01-booked",
       "at": "2026-12-25T14:40:47.189Z",
