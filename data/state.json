@@ -1,15 +1,15 @@
 {
   "enabled": true,
   "baselineAt": "2026-12-19T20:02:14.272Z",
-  "lastCheckAt": "2026-12-27T09:58:45.796Z",
-  "nextCheckAt": "2026-12-27T10:28:45.796Z",
+  "lastCheckAt": "2026-12-27T11:57:45.004Z",
+  "nextCheckAt": "2026-12-27T12:27:45.004Z",
   "coverage": {
     "from": "1405/10/06",
     "to": "1406/01/06",
     "horizonDays": 90,
     "cabins": 9,
     "nights": 810,
-    "availableNights": 439
+    "availableNights": 440
   },
   "cabins": [
     {
@@ -20,11 +20,11 @@
       "availableNights": 49
     },
     {
-      "id": "262694",
-      "name": "کلبه دوبلکس مرال",
+      "id": "262700",
+      "name": "کلبه دوبلکس شوکا",
       "dietCode": 2,
       "nights": 90,
-      "availableNights": 50
+      "availableNights": 51
     },
     {
       "id": "262692",
@@ -34,6 +34,13 @@
       "availableNights": 48
     },
     {
+      "id": "262696",
+      "name": "کلبه فلت میچکا",
+      "dietCode": 2,
+      "nights": 90,
+      "availableNights": 50
+    },
+    {
       "id": "262693",
       "name": "کلبه فلت زیک",
       "dietCode": 2,
@@ -41,18 +48,18 @@
       "availableNights": 48
     },
     {
+      "id": "262694",
+      "name": "کلبه دوبلکس مرال",
+      "dietCode": 2,
+      "nights": 90,
+      "availableNights": 49
+    },
+    {
       "id": "262695",
       "name": "کلبه تریبلکس نمازین",
       "dietCode": 2,
       "nights": 90,
       "availableNights": 48
-    },
-    {
-      "id": "262696",
-      "name": "کلبه فلت میچکا",
-      "dietCode": 2,
-      "nights": 90,
-      "availableNights": 49
     },
     {
       "id": "262697",
@@ -67,13 +74,6 @@
       "dietCode": 2,
       "nights": 90,
       "availableNights": 49
-    },
-    {
-      "id": "262700",
-      "name": "کلبه دوبلکس شوکا",
-      "dietCode": 2,
-      "nights": 90,
-      "availableNights": 50
     }
   ],
   "snapshot": {
@@ -994,7 +994,7 @@
       },
       "1405/10/06": {
         "g": "2026-12-27",
-        "a": 1,
+        "a": 0,
         "p": 14840000
       },
       "1405/10/08": {
@@ -1898,7 +1898,7 @@
       },
       "1405/10/06": {
         "g": "2026-12-27",
-        "a": 0,
+        "a": 1,
         "p": 10640000
       },
       "1405/10/08": {
@@ -3706,7 +3706,7 @@
       },
       "1405/10/06": {
         "g": "2026-12-27",
-        "a": 0,
+        "a": 1,
         "p": 14840000
       },
       "1405/10/08": {
@@ -4148,6 +4148,11 @@
   },
   "checks": [
     {
+      "at": "2026-12-27T11:57:45.004Z",
+      "result": "ok",
+      "changes": 3
+    },
+    {
       "at": "2026-12-27T09:58:45.796Z",
       "result": "ok",
       "changes": 1
@@ -4424,6 +4429,45 @@
     }
   ],
   "events": [
+    {
+      "id": "2026-12-27T11:57:45.004Z-262700-2026-12-27-reopened",
+      "at": "2026-12-27T11:57:45.004Z",
+      "type": "reopened",
+      "cabinId": "262700",
+      "cabinName": "کلبه دوبلکس شوکا",
+      "from": "1405/10/06",
+      "to": "1405/10/06",
+      "fromGregorian": "2026-12-27",
+      "toGregorian": "2026-12-27",
+      "nights": 1,
+      "priceTotal": 14840000
+    },
+    {
+      "id": "2026-12-27T11:57:45.004Z-262696-2026-12-27-reopened",
+      "at": "2026-12-27T11:57:45.004Z",
+      "type": "reopened",
+      "cabinId": "262696",
+      "cabinName": "کلبه فلت میچکا",
+      "from": "1405/10/06",
+      "to": "1405/10/06",
+      "fromGregorian": "2026-12-27",
+      "toGregorian": "2026-12-27",
+      "nights": 1,
+      "priceTotal": 10640000
+    },
+    {
+      "id": "2026-12-27T11:57:45.004Z-262694-2026-12-27-booked",
+      "at": "2026-12-27T11:57:45.004Z",
+      "type": "booked",
+      "cabinId": "262694",
+      "cabinName": "کلبه دوبلکس مرال",
+      "from": "1405/10/06",
+      "to": "1405/10/06",
+      "fromGregorian": "2026-12-27",
+      "toGregorian": "2026-12-27",
+      "nights": 1,
+      "priceTotal": 14840000
+    },
     {
       "id": "2026-12-27T09:58:45.796Z-262700-2026-12-27-booked",
       "at": "2026-12-27T09:58:45.796Z",
