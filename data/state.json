@@ -1,15 +1,15 @@
 {
   "enabled": true,
   "baselineAt": "2026-12-19T20:02:14.272Z",
-  "lastCheckAt": "2026-12-27T00:41:19.912Z",
-  "nextCheckAt": "2026-12-27T01:11:19.912Z",
+  "lastCheckAt": "2026-12-27T06:38:06.925Z",
+  "nextCheckAt": "2026-12-27T07:08:06.925Z",
   "coverage": {
     "from": "1405/10/06",
     "to": "1406/01/05",
     "horizonDays": 90,
     "cabins": 9,
     "nights": 648,
-    "availableNights": 442
+    "availableNights": 443
   },
   "cabins": [
     {
@@ -41,6 +41,13 @@
       "availableNights": 48
     },
     {
+      "id": "262696",
+      "name": "کلبه فلت میچکا",
+      "dietCode": 2,
+      "nights": 72,
+      "availableNights": 51
+    },
+    {
       "id": "262693",
       "name": "کلبه فلت زیک",
       "dietCode": 2,
@@ -53,13 +60,6 @@
       "dietCode": 2,
       "nights": 72,
       "availableNights": 48
-    },
-    {
-      "id": "262696",
-      "name": "کلبه فلت میچکا",
-      "dietCode": 2,
-      "nights": 72,
-      "availableNights": 50
     },
     {
       "id": "262697",
@@ -1528,7 +1528,7 @@
     "262696": {
       "1405/10/06": {
         "g": "2026-12-27",
-        "a": 0,
+        "a": 1,
         "p": 11400000
       },
       "1405/10/07": {
@@ -3338,6 +3338,11 @@
   },
   "checks": [
     {
+      "at": "2026-12-27T06:38:06.925Z",
+      "result": "ok",
+      "changes": 1
+    },
+    {
       "at": "2026-12-27T00:41:19.912Z",
       "result": "ok",
       "changes": 0
@@ -3594,6 +3599,19 @@
     }
   ],
   "events": [
+    {
+      "id": "2026-12-27T06:38:06.925Z-262696-2026-12-27-reopened",
+      "at": "2026-12-27T06:38:06.925Z",
+      "type": "reopened",
+      "cabinId": "262696",
+      "cabinName": "کلبه فلت میچکا",
+      "from": "1405/10/06",
+      "to": "1405/10/06",
+      "fromGregorian": "2026-12-27",
+      "toGregorian": "2026-12-27",
+      "nights": 1,
+      "priceTotal": 11400000
+    },
     {
       "id": "2026-12-26T21:06:47.071Z-262693-2027-01-15-reopened",
       "at": "2026-12-26T21:06:47.071Z",
